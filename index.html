@@ -205,45 +205,15 @@
 
         <div id="tab-exhibition" class="tab-content">
             <div class="section-header"><h2 class="section-title">EXHIBITION</h2></div>
-            <div class="preview-grid">
-                <a href="Hankyu5300.html" class="preview-item">
-                    <div class="img-box"><img src="5300-3.jpg" alt="至高のマルーン"></div>
-                    <div class="item-info">
-                        <h3>至高のマルーン</h3>
-                        <p>2026.01.01 / HANKYU RAILWAY</p>
-                    </div>
-                </a>
-            </div>
+            <div class="preview-grid" id="exhibition-grid"></div>
         </div>
 
         <div id="tab-oneshot" class="tab-content">
             <div class="section-header"><h2 class="section-title">ONE SHOT</h2></div>
-            <!-- 最新作を上に追加（5本程度まで）。古いものは one shot.html で閲覧 -->
+            <!-- 一覧は data.js から自動生成されます -->
             <div class="carousel" id="oneshot-carousel">
                 <div class="car-viewport">
-                    <div class="car-track">
-                        <a href="post_03.html" class="preview-item car-slide">
-                            <div class="img-box"><img src="組み写真.jpg" alt="土佐電"></div>
-                            <div class="item-info">
-                                <h3>土佐電</h3>
-                                <p>2026.09.01 / TOSADEN KOTSU</p>
-                            </div>
-                        </a>
-                        <a href="post_02.html" class="preview-item car-slide">
-                            <div class="img-box"><img src="Oomiya_65.jpg" alt="老幼"></div>
-                            <div class="item-info">
-                                <h3>老幼</h3>
-                                <p>2025.11.22 / JR FREIGHT</p>
-                            </div>
-                        </a>
-                        <a href="post_01.html" class="preview-item car-slide">
-                            <div class="img-box"><img src="MookaDE10.jpg" alt="SLもおか"></div>
-                            <div class="item-info">
-                                <h3>SLもおか 茂木入換</h3>
-                                <p>2025.11.02 / MOOKA RAILWAY</p>
-                            </div>
-                        </a>
-                    </div>
+                    <div class="car-track" id="car-track"></div>
                 </div>
                 <div class="car-controls">
                     <button class="car-btn" id="car-prev" aria-label="前へ">←</button>
@@ -276,6 +246,8 @@
         <p class="copyright-text">Copyright (C) 2025-2026 All Rights Reserved.</p>
     </div>
 
+    <script src="data.js"></script>
+    <script src="site.js"></script>
     <script>
         const pctEl = document.getElementById('load-pct');
         const barEl = document.getElementById('load-bar-fill');
