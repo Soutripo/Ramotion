@@ -164,6 +164,23 @@
             .sub-footer-links { padding: 80px 5% 60px; margin-top: 80px; }
             .sub-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
         }
+
+        /* --- 冒頭ヒーロー --- */
+        .hero{position:relative;height:100svh;display:flex;align-items:center;--frame-w:min(100vw,150svh)}
+        .hero-frame{position:relative;width:var(--frame-w);aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#000}
+        .hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+        .hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 42%,rgba(0,0,0,.38) 68%,rgba(0,0,0,.8) 100%)}
+        .hero-text{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc((100svh - var(--frame-w) * 2 / 3) / 2);width:var(--frame-w);padding:0 4.5% 3.6rem;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+        .hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(1.9rem,5.2vw,4.6rem);font-weight:700;letter-spacing:.14em;margin-bottom:1.1rem}
+        .hero p{font-size:clamp(.92rem,1.6vw,1.12rem);letter-spacing:.18em;line-height:2.25}
+        @media (max-width:768px){
+            .hero{flex-direction:column;justify-content:center}
+            .hero-frame{width:100vw;margin:0}
+            .hero-frame::after{display:none}
+            .hero-text{position:static;transform:none;width:100%;padding:2rem 6% 0;text-shadow:none}
+            .hero h1{font-size:1.55rem;letter-spacing:.18em;margin-bottom:1rem}
+            .hero p{font-size:.84rem;letter-spacing:.03em;line-height:2.1}
+        }
     </style>
 </head>
 <body>
@@ -179,15 +196,29 @@
         <div class="load-bar-bg"><div class="load-bar-fill" id="load-bar-fill"></div></div>
     </div>
 
+    <section class="hero">
+        <div class="hero-frame">
+            <img id="hero-img" alt="">
+            <noscript><img src="5300-3.jpg" alt=""></noscript>
+        </div>
+        <div class="hero-text">
+            <h1>RAMOTION</h1>
+            <p>鉄路には、人がいて、日常がある。<br>そんな景色を忘れたくないから、今日も写真を撮る。</p>
+        </div>
+    </section>
+    <script>
+    (function(){
+        var photos=['5300-1.jpg','5300-2.jpg','5300-5.jpg','5300-7.jpg','5300-10.jpg','MookaDE10.jpg'];
+        var img=document.getElementById('hero-img');
+        img.src=photos[Math.floor(Math.random()*photos.length)];
+    })();
+    </script>
+
     <header class="site-header">
         <a href="index.html" class="site-title">RAMOTION</a>
         <div class="header-statement">
-            <span class="statement-line">鉄路には、人がいる。</span>
-            <span class="statement-line">鉄路には、想いがある。</span>
-            <span class="statement-line">鉄路には、日常がある。</span>
-            <br>
+            <span class="statement-line">鉄路には、人がいて、日常がある。</span>
             <span class="statement-line">そんな景色を忘れたくないから、<br class="sp-only">今日も写真を撮る。</span>
-            <span class="statement-line">人の営みと触れ合った瞬間に見せる、<br class="sp-only">一瞬の表情を求めて。</span>
         </div>
 
         <nav class="category-nav">
